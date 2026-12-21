@@ -1,16 +1,4 @@
-"""Điểm chạy duy nhất của dự án.
 
-Ví dụ:
-    python main.py preprocess          # Chương 5 + chia dữ liệu (mục 3.4)
-    python main.py train-phobert       # 6.1–6.2: fine-tune PhoBERT (cần GPU)
-    python main.py embed               # 6.1: trích embedding chung
-    python main.py train-ml            # 6.3: LR, SVM, LightGBM
-    python main.py evaluate            # Chương 7
-    python main.py extra               # 7.6 (tùy chọn)
-    python main.py multi-seed --seeds 42 43 44 45 46   # lặp lại với nhiều seed (tùy chọn)
-    python main.py all                 # chạy lần lượt preprocess -> evaluate
-    python main.py predict "giao hàng nhanh, hộp bị móp"
-"""
 from __future__ import annotations
 
 import argparse
