@@ -1,0 +1,10 @@
+{
+  "removed_empty": 0,
+  "removed_duplicates": 0,
+  "remaining": 2916,
+  "token_mean": 40.19101508916324,
+  "token_median": 31.0,
+  "token_p95": 100.25,
+  "token_max": 252,
+  "pct_truncated": 2.43
+}

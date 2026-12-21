@@ -1,0 +1,5 @@
+,lazada,shopee,tiki
+Logistic Regression,0.7975,0.8412,0.7326
+SVM (LinearSVC),0.7977,0.8387,0.7356
+LightGBM,0.7998,0.8204,0.7417
+PhoBERT (học sâu),0.7865,0.8349,0.7106

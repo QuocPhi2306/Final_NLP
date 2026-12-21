@@ -1,0 +1,18 @@
+# Mô hình và embedding: quá lớn cho GitHub (PhoBERT ~ 540 MB) -> lưu Google Drive / Hugging Face Hub
+models/*
+!models/.gitkeep
+
+# Python / Jupyter
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# Bí mật khi cào dữ liệu: KHÔNG BAO GIỜ commit
+*.har
+lazada_cookie.txt
+.env
+
+# Dữ liệu thô của crawler (chỉ commit file đã gán nhãn trong data/raw/)
+data_collection/crawler/data/
