@@ -1,11 +1,4 @@
-# =====================================================================
-# Cấu hình crawl review TMĐT – đề tài Phân loại chủ đề đánh giá khách hàng
-# =====================================================================
-# Ước lượng số lượng (xem README mục "Tính toán số lượng"):
-#   - Cần ~5.000 review gán nhãn cuối  -> lấy mẫu 6.000 để gán (dư 20%).
-#   - Sau lọc (rỗng, quá ngắn/dài, trùng, spam) thường còn 35–50% -> cần
-#     pool sạch >= 15.000 -> crawl thô 30.000–40.000 review có nội dung.
-# =====================================================================
+
 
 output_dir: data/raw
 request_delay_sec: [1.0, 2.0]   # nghỉ ngẫu nhiên giữa 2 request (lịch sự, tránh bị chặn)
