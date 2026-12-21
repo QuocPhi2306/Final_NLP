@@ -1,0 +1,28 @@
+<View>
+  <Text name="text" value="$text"/>
+  <Header value="Sản phẩm: $product" size="6"/>
+
+  <Header value="1) Review nhắc tới những chủ đề nào? (chọn TẤT CẢ, phím 1–6)"/>
+  <Choices name="topics" toName="text" choice="multiple" showInline="true" required="true" requiredMessage="Chưa chọn chủ đề (câu 1)">
+    <Choice value="Giao hàng" hotkey="1"/>
+    <Choice value="Chất lượng sản phẩm" hotkey="2"/>
+    <Choice value="Giá cả" hotkey="3"/>
+    <Choice value="Đóng gói" hotkey="4"/>
+    <Choice value="Chăm sóc khách hàng" hotkey="5"/>
+    <Choice value="Khác" hotkey="6"/>
+  </Choices>
+
+  <Header value="2) Chủ đề CHÍNH (chỉ 1, phím q w e r t y)"/>
+  <Choices name="main_topic" toName="text" choice="single-radio" showInline="true" required="true" requiredMessage="Chưa chọn chủ đề CHÍNH (câu 2)">
+    <Choice value="Giao hàng" hotkey="q"/>
+    <Choice value="Chất lượng sản phẩm" hotkey="w"/>
+    <Choice value="Giá cả" hotkey="e"/>
+    <Choice value="Đóng gói" hotkey="r"/>
+    <Choice value="Chăm sóc khách hàng" hotkey="t"/>
+    <Choice value="Khác" hotkey="y"/>
+  </Choices>
+
+  <Choices name="discard" toName="text" choice="single" showInline="true">
+    <Choice value="LOẠI BỎ (spam / quảng cáo / shop trả lời / vô nghĩa)" hotkey="x"/>
+  </Choices>
+</View>

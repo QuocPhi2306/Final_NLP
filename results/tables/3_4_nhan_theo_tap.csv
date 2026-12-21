@@ -1,0 +1,4 @@
+split,Giao hàng,Chất lượng sản phẩm,Giá cả,Đóng gói,Chăm sóc khách hàng
+test,125,374,72,82,67
+train,514,1768,300,437,315
+val,116,376,57,81,78

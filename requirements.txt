@@ -1,0 +1,11 @@
+# Trên Google Colab, torch đã có sẵn (bản GPU); không cần cài lại.
+torch>=2.1
+transformers>=4.40
+underthesea>=6.8
+scikit-learn>=1.3
+lightgbm>=4.0
+pandas>=2.0
+numpy>=1.24
+matplotlib>=3.7
+joblib>=1.3
+gradio>=4.0

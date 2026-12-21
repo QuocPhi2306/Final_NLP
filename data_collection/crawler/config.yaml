@@ -1,0 +1,87 @@
+# =====================================================================
+# Cấu hình crawl review TMĐT – đề tài Phân loại chủ đề đánh giá khách hàng
+# =====================================================================
+# Ước lượng số lượng (xem README mục "Tính toán số lượng"):
+#   - Cần ~5.000 review gán nhãn cuối  -> lấy mẫu 6.000 để gán (dư 20%).
+#   - Sau lọc (rỗng, quá ngắn/dài, trùng, spam) thường còn 35–50% -> cần
+#     pool sạch >= 15.000 -> crawl thô 30.000–40.000 review có nội dung.
+# =====================================================================
+
+output_dir: data/raw
+request_delay_sec: [1.0, 2.0]   # nghỉ ngẫu nhiên giữa 2 request (lịch sự, tránh bị chặn)
+max_retries: 4
+timeout_sec: 20
+
+tiki:
+  enabled: true
+  # Nhiều ngành hàng để chủ đề đa dạng (điện tử -> chất lượng/bảo hành,
+  # thời trang -> size/chất liệu, bách hóa -> hạn dùng/đóng gói, sách -> móp gáy...)
+  # ID danh mục cấp 1 của Tiki. Nếu một ID trả về 0 sản phẩm, script sẽ báo
+  # trong log -> mở tiki.vn, vào danh mục, lấy số sau "/c" trên URL rồi sửa ở đây.
+  categories:
+    1789: Điện thoại - Máy tính bảng
+    1846: Laptop - Máy vi tính
+    1815: Thiết bị số - Phụ kiện số
+    1882: Điện gia dụng
+    1883: Nhà cửa - Đời sống
+    1520: Làm đẹp - Sức khỏe
+    2549: Đồ chơi - Mẹ & Bé
+    4384: Bách hóa online
+    1975: Thể thao - Dã ngoại
+    8322: Nhà sách Tiki
+    931: Thời trang nữ
+    915: Thời trang nam
+  listing_pages: 5              # 5 trang x 40 = tối đa 200 sản phẩm/danh mục để chọn
+  products_per_category: 60     # số sản phẩm thực sự crawl review / danh mục
+  min_product_reviews: 15       # bỏ sản phẩm quá ít review
+  low_rating_share: 0.35        # ưu tiên ~35% sản phẩm có điểm TB thấp (<= 4.3) -> nhiều review chê
+  max_reviews_per_product: 80   # chặn 1 sản phẩm chiếm quá nhiều dữ liệu
+  # Crawl riêng theo từng mức sao trước (1,2,3 sao hiếm) rồi mới tới "all"
+  star_passes: [1, 2, 3, all]
+  per_star_cap: {1: 25, 2: 20, 3: 20, all: 80}
+
+lazada:
+  enabled: true
+  # Lazada chặn bot khá gắt (captcha "punish"). Nếu bị chặn: mở lazada.vn bằng
+  # trình duyệt, F12 -> Network -> copy giá trị header "cookie" của 1 request
+  # bất kỳ, dán vào biến môi trường LAZADA_COOKIE (không commit cookie lên GitHub).
+  keywords:
+    - tai nghe bluetooth
+    - ốp lưng điện thoại
+    - sạc dự phòng
+    - nồi chiên không dầu
+    - kem chống nắng
+    - sữa rửa mặt
+    - áo thun nam
+    - váy nữ
+    - giày sneaker
+    - đồ chơi trẻ em
+    - tã bỉm
+    - bánh kẹo
+    - dầu gội
+    - balo
+    - chuột máy tính
+  search_pages: 2
+  products_per_keyword: 20
+  min_product_reviews: 15
+  max_reviews_per_product: 60
+  page_size: 50
+
+# ---------------------------------------------------------------------
+# Lọc & lấy mẫu (build_dataset.py)
+# ---------------------------------------------------------------------
+filter:
+  min_words: 4          # < 4 âm tiết ("ok", "tốt lắm") gần như không mang chủ đề
+  max_words: 200        # quá dài thường là copy mô tả / spam
+  min_chars: 15
+  min_letter_ratio: 0.5 # tỉ lệ chữ cái / tổng ký tự (loại chuỗi emoji, số, ký tự rác)
+  max_reviews_per_product: 60
+
+sample:
+  seed: 42
+  n_total: 6000               # số review đưa đi gán nhãn
+  min_per_topic_hint: 700     # đảm bảo mỗi chủ đề gợi ý có ít nhất từng này mẫu
+  no_hint_share: 0.08         # ~8% review không khớp từ khóa nào -> ứng viên nhãn "Khác"
+  star_share: {1: 0.15, 2: 0.12, 3: 0.15, 4: 0.20, 5: 0.38}
+  length_share: {short: 0.30, medium: 0.50, long: 0.20}   # 4–15 / 16–50 / 51–200 từ
+  max_category_share: 0.15    # 1 ngành hàng không quá 15% mẫu

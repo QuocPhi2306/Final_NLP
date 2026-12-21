@@ -1,0 +1,4 @@
+Mô hình,Macro-F1 (PhoBERT gốc),Macro-F1 (PhoBERT fine-tune),Chênh lệch
+Logistic Regression,0.7489,0.812,0.0631
+SVM (LinearSVC),0.7382,0.8114,0.0732
+LightGBM,0.6725,0.8037,0.1312
