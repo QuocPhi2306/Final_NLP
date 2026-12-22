@@ -1,9 +1,4 @@
-"""Gán category sản phẩm Lock&Lock theo TÊN sản phẩm, dùng chung cho mọi sàn (Lazada, Tiki, Shopee).
-Tiki xếp mọi sản phẩm của gian hàng Lock&Lock (Tiki Trading) chung một chỗ, nên phải tự chia theo tên.
-10 category theo phân công của nhóm:
-  Air Fryer | Đồ điện gia dụng nhà bếp | Nồi chảo | Dụng cụ nhà bếp | Hộp đựng thực phẩm | Hộp cơm văn phòng
-  Bình giữ nhiệt (gồm cả ly giữ nhiệt, bình nước) | Chăm sóc nhà cửa | Sản phẩm cho bé | Chăm sóc cá nhân
-"""
+
 import re
 import unicodedata
 
