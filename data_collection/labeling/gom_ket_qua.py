@@ -1,14 +1,4 @@
-"""Gộp file kết quả Label Studio của cả nhóm thành 1 bộ dữ liệu + tính độ đồng thuận (Kappa).
 
-Đặt tất cả file export (JSON) vào 1 thư mục, ví dụ ket_qua/, đặt tên:
-    ketqua_lazada_MinhTriet.json   ketqua_tiki_Phi.json
-    ketqua_shopee1_HuynhThu.json   ketqua_shopee2_NguyenThu.json
-    ketqua_chung_MinhTriet.json    ketqua_chung_Phi.json   ketqua_chung_HuynhThu.json   ketqua_chung_NguyenThu.json
-Chạy:  python gom_ket_qua.py ket_qua
-Kết quả (trong ket_qua/):
-    du_lieu_gan_nhan.csv : mỗi dòng 1 review, có cột 0/1 cho 6 chủ đề (đa nhãn) + chủ đề chính + sàn + category
-    do_dong_thuan.txt    : Kappa của bộ chung 50 review (đưa vào báo cáo)
-"""
 import json, sys, itertools
 from pathlib import Path
 import pandas as pd
