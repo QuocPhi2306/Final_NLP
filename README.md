@@ -6,7 +6,6 @@ Bài toán **phân loại đa nhãn** review tiếng Việt vào 5 chủ đề: 
 
 ## Thiết kế: một biểu diễn chung cho cả 4 mô hình
 
-Theo yêu cầu "vectorize giống nhau cho mọi mô hình", PhoBERT (`vinai/phobert-base-v2`) được fine-tune **một lần** trên tập train:
 
 ```
 Review đã làm sạch, tách từ
