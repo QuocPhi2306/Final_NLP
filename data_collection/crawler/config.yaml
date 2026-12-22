@@ -7,10 +7,7 @@ timeout_sec: 20
 
 tiki:
   enabled: true
-  # Nhiều ngành hàng để chủ đề đa dạng (điện tử -> chất lượng/bảo hành,
-  # thời trang -> size/chất liệu, bách hóa -> hạn dùng/đóng gói, sách -> móp gáy...)
-  # ID danh mục cấp 1 của Tiki. Nếu một ID trả về 0 sản phẩm, script sẽ báo
-  # trong log -> mở tiki.vn, vào danh mục, lấy số sau "/c" trên URL rồi sửa ở đây.
+
   categories:
     1789: Điện thoại - Máy tính bảng
     1846: Laptop - Máy vi tính
@@ -35,9 +32,6 @@ tiki:
 
 lazada:
   enabled: true
-  # Lazada chặn bot khá gắt (captcha "punish"). Nếu bị chặn: mở lazada.vn bằng
-  # trình duyệt, F12 -> Network -> copy giá trị header "cookie" của 1 request
-  # bất kỳ, dán vào biến môi trường LAZADA_COOKIE (không commit cookie lên GitHub).
   keywords:
     - tai nghe bluetooth
     - ốp lưng điện thoại
@@ -60,9 +54,6 @@ lazada:
   max_reviews_per_product: 60
   page_size: 50
 
-# ---------------------------------------------------------------------
-# Lọc & lấy mẫu (build_dataset.py)
-# ---------------------------------------------------------------------
 filter:
   min_words: 4          # < 4 âm tiết ("ok", "tốt lắm") gần như không mang chủ đề
   max_words: 200        # quá dài thường là copy mô tả / spam
