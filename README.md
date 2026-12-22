@@ -107,10 +107,3 @@ Văn bản mới được xử lý bằng đúng các hàm trong `src/preprocess
 Thư mục `models/` (khoảng 600 MB) không đẩy lên GitHub vì vượt giới hạn 100 MB mỗi file. Sau khi chạy, nén `models/` lên Google Drive và dán link vào đây: `<link Google Drive>`. Giải nén vào `models/` là chạy được `predict` và ứng dụng mà không cần huấn luyện lại.
 
 ## Phân công
-
-| Thành viên | Nhiệm vụ |
-| --- | --- |
-| Minh Triết (trưởng nhóm) | Thu thập và gán nhãn Lazada, tổng hợp và kiểm tra dữ liệu, … |
-| Phi | Thu thập và gán nhãn Tiki, … |
-| Huỳnh Thư | Thu thập và gán nhãn Shopee (phần 1), … |
-| Nguyễn Thư | Thu thập và gán nhãn Shopee (phần 2), … |
