@@ -1,14 +1,4 @@
-"""Crawl review từ Lazada (nguồn thứ 2 – dùng cho đa dạng nguồn và thí nghiệm E10).
 
-Lazada có chống bot: nếu thấy log "Bị chặn/captcha", hãy
-  1. Mở https://www.lazada.vn bằng trình duyệt, giải captcha nếu có.
-  2. F12 -> Network -> chọn 1 request tới lazada.vn -> copy giá trị header "cookie".
-  3. export LAZADA_COOKIE='...'   (Windows PowerShell: $env:LAZADA_COOKIE='...')
-  4. Chạy lại script – các sản phẩm đã xong sẽ được bỏ qua.
-
-Chạy:  python crawl_lazada.py
-       python crawl_lazada.py --keywords 2 --products 3   (chạy thử)
-"""
 from __future__ import annotations
 
 import argparse
