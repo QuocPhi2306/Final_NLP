@@ -1,16 +1,4 @@
-"""Gộp dữ liệu thô -> làm sạch nhẹ -> lọc -> khử trùng -> lấy mẫu cân bằng để gán nhãn.
 
-Đầu vào : data/raw/*.jsonl  (từ crawl_tiki.py, crawl_lazada.py)
-Đầu ra  : data/processed/
-    clean_pool.csv                 toàn bộ review hợp lệ sau lọc (giữ lại để bổ sung nếu thiếu)
-    labeling_sample.csv            ~6.000 review cân bằng để gán nhãn (cột batch: pilot/main)
-    labeling_sample_labelstudio.json   file import thẳng vào Label Studio
-    crawl_report.md                bảng thống kê cho mục 3.1 / 3.4 của báo cáo
-
-Lưu ý: ở bước này CHỈ làm sạch tối thiểu (NFC, khoảng trắng, che SĐT/email/URL).
-Tiền xử lý thật (lowercase, teencode, tách từ, stopword...) nằm ở Chương 5 và
-áp dụng SAU khi chia train/test.
-"""
 from __future__ import annotations
 
 import argparse
