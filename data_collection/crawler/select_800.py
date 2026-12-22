@@ -1,6 +1,4 @@
-"""Lọc file lazada_reviews.jsonl còn ~800 review: đủ 5 mức sao, cân bằng tích cực / tiêu cực,
-phủ đủ các chủ đề (theo từ khóa gợi ý), không lặp sản phẩm quá nhiều, đa dạng độ dài.
-Chạy: python select_800.py <file_cua_san>.jsonl  (lazada / tiki / shopee)   (đặt trong thư mục crawler)"""
+
 import sys, json
 from pathlib import Path
 import numpy as np, pandas as pd
