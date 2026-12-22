@@ -1,22 +1,4 @@
-"""Nhập review từ file HAR do CHÍNH trình duyệt của bạn lưu khi xem trang sản phẩm
-(TikTok Shop, Shopee, hoặc sàn khác). Script KHÔNG gửi request nào tới sàn.
 
-Vì mỗi sàn đặt tên trường khác nhau và hay đổi, script tự dò:
-  - một danh sách các object có trường "chữ" (nội dung review) và trường "sao",
-  - ưu tiên các tên trường hay gặp (comment, content, review_text, text, ...).
-
-Bước 1 – xem thử (không ghi gì):
-    python import_reviews_har.py har_tiktok --source tiktok --inspect
-  -> in ra các URL có dữ liệu giống review và tên các trường tìm thấy.
-     Gửi phần in ra (KHÔNG gửi file .har) cho người hỗ trợ nếu cần chỉnh.
-
-Bước 2 – nhập thật:
-    python import_reviews_har.py har_tiktok --source tiktok --category "TikTok - Gia dụng"
-  -> ghi data/raw/<source>_reviews.jsonl, build_dataset.py tự gộp.
-
-CẢNH BÁO: file .har chứa cookie đăng nhập. Không gửi cho ai, không đưa lên GitHub,
-xóa sau khi nhập. Script không lưu cookie hay tên/ID người viết review.
-"""
 from __future__ import annotations
 
 import argparse
