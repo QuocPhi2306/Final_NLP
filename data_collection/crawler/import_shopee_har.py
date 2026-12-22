@@ -1,18 +1,4 @@
-"""Nhập review Shopee từ file HAR do CHÍNH trình duyệt của bạn lưu lại khi xem trang sản phẩm.
 
-Script KHÔNG gửi request nào tới Shopee: nó chỉ đọc lại dữ liệu trình duyệt đã nhận
-khi bạn lướt xem review như người dùng bình thường, rồi ghi ra cùng định dạng với
-crawl_tiki.py / crawl_lazada.py -> build_dataset.py tự gộp vào.
-
-Cách lấy file HAR (xem README_shopee.md):
-  F12 -> Network -> lọc "rating" -> lướt các trang review -> chuột phải vào danh sách
-  -> "Save all as HAR with content" -> lưu vào thư mục har_shopee/
-
-Chạy:  python import_shopee_har.py har_shopee/ --category "Gia dụng"
-
-CẢNH BÁO: file .har chứa cookie đăng nhập của bạn. Không gửi cho ai, không đưa lên
-GitHub; xóa sau khi nhập xong. Script này không lưu cookie hay tên người viết review.
-"""
 from __future__ import annotations
 
 import argparse
