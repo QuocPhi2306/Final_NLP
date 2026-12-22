@@ -1,16 +1,4 @@
-"""Crawl review từ Tiki qua API JSON công khai mà chính trang tiki.vn gọi.
 
-Chiến lược đa dạng chủ đề:
-  1. Nhiều ngành hàng (config.tiki.categories).
-  2. Trong mỗi ngành, trộn sản phẩm bán chạy + sản phẩm điểm thấp (nhiều review chê
-     -> giàu chủ đề Giao hàng / Đóng gói / CSKH).
-  3. Với mỗi sản phẩm, crawl riêng review 1★, 2★, 3★ trước (vì hiếm) rồi mới tới "all".
-  4. Giới hạn số review / sản phẩm để không sản phẩm nào chi phối dữ liệu.
-Chỉ lưu nội dung review + metadata sản phẩm, KHÔNG lưu tên / id người viết.
-
-Chạy:  python crawl_tiki.py            (chạy lại sẽ tự bỏ qua sản phẩm đã xong)
-       python crawl_tiki.py --limit-categories 2 --products 5   (chạy thử nhanh)
-"""
 from __future__ import annotations
 
 import argparse
