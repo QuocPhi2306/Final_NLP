@@ -1,4 +1,3 @@
-"""Tiện ích dùng chung cho các crawler: HTTP có retry, nghỉ ngẫu nhiên, ghi JSONL, checkpoint."""
 from __future__ import annotations
 
 import json
@@ -115,7 +114,6 @@ class JsonlWriter:
 
 
 class Checkpoint:
-    """Lưu danh sách sản phẩm đã crawl xong để có thể dừng/chạy tiếp."""
 
     def __init__(self, path: str | Path):
         self.path = Path(path)
