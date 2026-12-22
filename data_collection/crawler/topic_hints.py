@@ -1,11 +1,4 @@
-"""Từ khóa GỢI Ý chủ đề – chỉ dùng để LẤY MẪU cân bằng trước khi gán nhãn.
 
-KHÔNG dùng làm nhãn thật (nhãn thật do người gán trên Label Studio).
-Mục đích: tránh tình trạng 80% review chỉ nói "hàng đẹp, chất lượng tốt",
-bảo đảm mỗi chủ đề có đủ ứng viên để sau khi gán nhãn vẫn còn đủ mẫu.
-Một review có thể khớp nhiều chủ đề -> cũng dùng để ước lượng % review
-nhiều chủ đề cho quyết định multi-class / multi-label (mục 2.9, 3.3).
-"""
 from __future__ import annotations
 
 import re
