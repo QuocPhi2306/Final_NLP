@@ -1,20 +1,4 @@
-"""Cào review sản phẩm Lock&Lock trên Tiki (API JSON công khai mà chính tiki.vn gọi).
 
-Cách làm:
-  1. Tìm sản phẩm bằng từ khóa ("lock&lock", "locknlock"...), giữ sản phẩm có thương hiệu / tên là Lock&Lock.
-     --official-only: chỉ giữ sản phẩm do gian hàng chính hãng Lock&Lock bán (tên shop chứa "lock").
-  2. Với mỗi sản phẩm, lấy riêng từng mức sao 1★ → 5★ (sao thấp hiếm nên lấy trước),
-     giới hạn số review mỗi mức để đủ sao và không sản phẩm nào chi phối dữ liệu.
-  3. Ghi ra data/raw/tiki_locknlock_reviews.jsonl (cùng định dạng với file Lazada).
-Sau đó lọc còn 800 review bằng:  python select_800.py data/raw/tiki_locknlock_reviews.jsonl
-Chỉ lưu nội dung review + thông tin sản phẩm, KHÔNG lưu tên / id người viết.
-
-Chạy:      python crawl_tiki_locknlock.py
-Chạy thử:  python crawl_tiki_locknlock.py --products 3
-Chỉ gian hàng chính hãng:  python crawl_tiki_locknlock.py --official-only
-Nếu tìm kiếm bị chặn:      dán link sản phẩm (mỗi dòng 1 link) vào tiki_links.txt rồi
-                           python crawl_tiki_locknlock.py --links tiki_links.txt
-"""
 from __future__ import annotations
 
 import argparse
