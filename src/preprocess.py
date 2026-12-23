@@ -1,12 +1,3 @@
-"""Chương 5 – Tiền xử lý văn bản.
-
-Các bước làm một lần, giống nhau cho cả 4 mô hình (vì cả 4 cùng dùng biểu diễn PhoBERT):
-    5.1 Làm sạch: NFC, HTML, URL/email/số điện thoại, emoji, ký tự lặp, teencode, khoảng trắng.
-    5.2 Tách từ bằng underthesea (từ ghép nối bằng "_", đúng đầu vào PhoBERT).
-
-KHÔNG bỏ stopword, KHÔNG gắn NOT_, KHÔNG bỏ dấu: PhoBERT cần câu tự nhiên, đủ ngữ cảnh.
-Ứng dụng (app/) gọi lại đúng các hàm này để dữ liệu mới được xử lý y như lúc huấn luyện.
-"""
 from __future__ import annotations
 
 import html
