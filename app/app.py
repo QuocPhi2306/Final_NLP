@@ -404,9 +404,10 @@ def main():
     if args.batch_size < 1:
         parser.error("--batch-size must be positive")
     logging.basicConfig(level=logging.INFO)
-    default_data = ROOT / "data" / "du_lieu_gan_nhan.csv"
-    if not default_data.is_file():
-        default_data = ROOT / "du_lieu_gan_nhan.csv"
+    candidates = [ROOT / "data" / "raw" / "du_lieu_gan_nhan.csv",
+                  ROOT / "data" / "du_lieu_gan_nhan.csv",
+                  ROOT / "du_lieu_gan_nhan.csv"]
+    default_data = next((p for p in candidates if p.is_file()), candidates[0])
     try:
         service = load_service(mock=args.mock, data_path=args.data or default_data)
     except Exception as exc:

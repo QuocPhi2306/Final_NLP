@@ -24,7 +24,7 @@ Cập nhật 21/12/2026: trang Nhập dữ liệu chạy tự động và có h�
 
 Mở VS Code tại thư mục này. Khuyến nghị Python 3.10–3.12. Mở terminal và chạy:
 
-    py -m pip install -r requirements-ui.txt
+    py -m pip install -r requirements.txt
     py app/app.py --mock
 
 Nếu lệnh py không có, thay bằng python. Mở http://127.0.0.1:7860. Nếu cổng bận, thêm --port 7861.
@@ -53,7 +53,7 @@ Ghép app/ và src/predictor_mock.py vào repo nhóm đối chiếu trước khi
 
 Thiếu mô hình sẽ dừng với thông báo lỗi, KHÔNG chuyển sang mock.
 
-Trên Colab, làm đúng thư mục gốc repo, cài requirements của nhóm và requirements-ui.txt rồi:
+Trên Colab, làm đúng thư mục gốc repo, cài requirements.txt rồi:
 
     !python app/app.py --share
 
@@ -138,7 +138,7 @@ Toàn bộ token giao diện (màu nền, chữ, viền, bo góc, màu nhấn ca
 
 Biểu đồ vẽ bằng HTML và CSS thuần, có tooltip khi rê chuột hoặc focus bàn phím, nên không phụ thuộc thư viện biểu đồ. Giao diện luôn ở chế độ sáng, không theo chế độ tối của hệ điều hành, để màu chủ đề đọc đúng. Phông chữ Inter nạp từ Google Fonts; khi không có mạng giao diện tự dùng Segoe UI hoặc phông hệ thống.
 
-requirements-ui.txt cho phép Gradio từ 5.49 đến dưới 7. Hai nhánh này khác nhau ở nơi nhận theme, css và js (Blocks ở Gradio 5, launch ở Gradio 6); hàm build() trong app/app.py tự phát hiện và xử lý, nên không cần chỉnh tay.
+requirements.txt cho phép Gradio từ 5.49 đến dưới 7. Hai nhánh này khác nhau ở nơi nhận theme, css và js (Blocks ở Gradio 5, launch ở Gradio 6); hàm build() trong app/app.py tự phát hiện và xử lý, nên không cần chỉnh tay.
 
 ## 8. Cần xem lại và bộ phận (v3.1)
 
