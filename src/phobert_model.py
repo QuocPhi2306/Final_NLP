@@ -1,11 +1,3 @@
-"""Chương 6.1–6.2 – PhoBERT: fine-tune, trích embedding và dự đoán.
-
-Thiết kế: một lần fine-tune PhoBERT trên tập train.
-    - Vector câu = trung bình các token thật (mean pooling) ở tầng cuối, 768 chiều.
-    - Mô hình học sâu = vector đó -> dropout -> lớp tuyến tính 768 -> 5 (sigmoid từng nhãn).
-    - 3 mô hình học máy dùng CHÍNH vector đó (trích từ checkpoint tốt nhất).
-=> Cả 4 mô hình có cùng biểu diễn; chỉ khác bộ phân loại phía sau.
-"""
 from __future__ import annotations
 
 import copy
