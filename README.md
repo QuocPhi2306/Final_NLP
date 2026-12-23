@@ -21,30 +21,30 @@ Cả 4 mô hình nhận **cùng một vector 768 chiều** cho mỗi review. Kh�
 ## Cấu trúc thư mục
 
 ```
-├── main.py                  # điểm chạy duy nhất: python main.py <bước>
+├── main.py                  
 ├── src/
-│   ├── config.py            # đường dẫn, nhãn, siêu tham số
-│   ├── preprocess.py        # Chương 5: làm sạch + tách từ (dùng lại trong ứng dụng)
-│   ├── data.py              # đọc dữ liệu, xử lý hàng loạt, chia train/val/test
-│   ├── phobert_model.py     # 6.1–6.2: PhoBERT, fine-tune, trích embedding
-│   ├── ml_models.py         # 6.3: LR, SVM, LightGBM + tinh chỉnh trên val
-│   ├── evaluate.py          # 6.4 + 7: quy tắc dự đoán, chỉ số, biểu đồ
-│   ├── pipeline.py          # ghép các bước theo chương của báo cáo
-│   └── predictor.py         # 8: bộ dự đoán cho ứng dụng
-├── app/app.py               # 8: ứng dụng web Gradio
+│   ├── config.py            
+│   ├── preprocess.py        
+│   ├── data.py              
+│   ├── phobert_model.py     
+│   ├── ml_models.py         
+│   ├── evaluate.py         
+│   ├── pipeline.py         
+│   └── predictor.py        
+├── app/app.py               
 ├── notebooks/
-│   ├── colab_run.ipynb      # chạy toàn bộ trên Google Colab (GPU)
-│   └── EDA.ipynb            # Chương 4: phân tích khám phá dữ liệu (hình trong notebooks/EDA/)
+│   ├── colab_run.ipynb     
+│   └── EDA.ipynb            
 ├── data/
-│   ├── raw/du_lieu_gan_nhan.csv       # dữ liệu đã gán nhãn
-│   └── processed/                     # sinh ra bởi bước preprocess
+│   ├── raw/du_lieu_gan_nhan.csv       
+│   └── processed/                    
 ├── data_collection/
-│   ├── crawler/             # Chương 3: lọc mẫu 800 review mỗi sàn, phân 10 nhóm sản phẩm
-│   └── labeling/            # cấu hình Label Studio + script gộp kết quả gán nhãn
-├── models/                  # mô hình đã huấn luyện (không đẩy lên GitHub, xem bên dưới)
+│   ├── crawler/             
+│   └── labeling/            
+├── models/                  
 └── results/
-    ├── tables/              # bảng kết quả (.csv)
-    └── figures/             # hình (.png) dùng trong báo cáo
+    ├── tables/             
+    └── figures/            
 ```
 
 ## Báo cáo ↔ code ↔ kết quả
