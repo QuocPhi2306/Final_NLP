@@ -1,7 +1,3 @@
-Chép thư mục app/ của gói này vào repo nhóm (thay app/ cũ) và chỉ chép thêm src/predictor_mock.py. Không chép src/__init__.py và models/README.md của gói này vì repo đã có. Repo cần có src/ đầy đủ (predictor.py, config.py, preprocess.py, phobert_model.py, ml_models.py, evaluate.py, utils.py…) và thư mục models/ đã huấn luyện (model_card.json, phobert_finetuned/, ml/*.joblib). Không cần đổi sang FastAPI.
-
-Thư viện: requirements.txt của repo ghi `gradio>=4.0`, nhưng giao diện này cần `gradio>=5.49,<7` và `openpyxl>=3.1` (đọc XLSX). Sửa dòng gradio và thêm openpyxl vào requirements.txt, hoặc cài thêm `pip install -r requirements-ui.txt` sau requirements.txt. Nên ghi cố định phiên bản đã chạy thành công trên Colab (`pip freeze | grep -iE "torch|transformers|underthesea|scikit-learn|lightgbm|gradio|pandas|numpy"`), nhất là transformers, underthesea và scikit-learn: file .joblib đọc được tốt nhất với đúng phiên bản scikit-learn lúc huấn luyện.
-
 # Lock&Lock – Review Topic Explorer (giao diện v3.7)
 
 Ứng dụng minh họa Chương 8 của đồ án NLP: phân loại đa nhãn review tiếng Việt thành 5 chủ đề (Giao hàng, Chất lượng, Giá cả, Đóng gói, CSKH). Các trang Tổng quan, Danh sách review và Nhập dữ liệu dùng chung một PredictionService, trang So sánh mô hình chỉ đọc số liệu; giao diện không huấn luyện lại hoặc triển khai riêng pipeline PhoBERT.
