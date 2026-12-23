@@ -1,12 +1,3 @@
-"""Các bước của pipeline, mỗi hàm ứng với một mục trong báo cáo.
-
-    step_preprocess    -> Chương 5 (tiền xử lý) + mục 3.4 (chia dữ liệu)
-    step_train_phobert -> 6.1–6.2 (fine-tune PhoBERT = mô hình học sâu)
-    step_embed         -> 6.1 (trích embedding chung từ checkpoint tốt nhất)
-    step_train_ml      -> 6.3 (LR, SVM, LightGBM trên embedding)
-    step_evaluate      -> Chương 7 (bảng kết quả, phân tích, chọn mô hình cho ứng dụng)
-    step_extra         -> 7.6 (thí nghiệm bổ sung: embedding PhoBERT chưa fine-tune)
-"""
 from __future__ import annotations
 
 import time
