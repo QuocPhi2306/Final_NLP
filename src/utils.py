@@ -1,4 +1,3 @@
-"""Tiện ích dùng chung: cố định seed, đọc/ghi JSON, chọn thiết bị."""
 from __future__ import annotations
 
 import json
