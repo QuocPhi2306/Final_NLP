@@ -1,0 +1,104 @@
+{
+  "meta": {
+    "n_test": 438,
+    "n_val": 438,
+    "threshold": 0.5,
+    "rule": "6.4",
+    "seed": 42,
+    "labels": [
+      "giao_hang",
+      "chat_luong",
+      "gia_ca",
+      "dong_goi",
+      "cskh"
+    ],
+    "support": {
+      "giao_hang": 125,
+      "chat_luong": 374,
+      "gia_ca": 72,
+      "dong_goi": 82,
+      "cskh": 67
+    },
+    "best_by_val": "svm",
+    "model_card_best": "svm",
+    "generated": "2026-12-22",
+    "sources": {
+      "probs_lr_test.npy": "3d49cdc0",
+      "probs_svm_test.npy": "55a55f9a",
+      "probs_lgbm_test.npy": "4a94ba5e",
+      "probs_phobert_test.npy": "85fc3f8d",
+      "reviews_processed.csv": "8a2ecc8d"
+    },
+    "note": "Số liệu tính bằng src/evaluate.compute_metrics trên xác suất đã lưu; không phải kết quả của chế độ mock."
+  },
+  "models": {
+    "lr": {
+      "display": "Logistic Regression",
+      "macro_f1": 0.8120397765015941,
+      "micro_f1": 0.8614748449345279,
+      "macro_precision": 0.7934531404925427,
+      "macro_recall": 0.8341807349063993,
+      "hamming_loss": 0.09178082191780822,
+      "subset_accuracy": 0.6712328767123288,
+      "val_macro_f1": 0.8176707939705186,
+      "f1": {
+        "giao_hang": 0.8120300751879699,
+        "chat_luong": 0.9340659340659341,
+        "gia_ca": 0.7132867132867133,
+        "dong_goi": 0.8284023668639053,
+        "cskh": 0.7724137931034483
+      }
+    },
+    "svm": {
+      "display": "SVM (LinearSVC)",
+      "macro_f1": 0.8114438335573,
+      "micro_f1": 0.8602739726027397,
+      "macro_precision": 0.7840733674816309,
+      "macro_recall": 0.8445130929847091,
+      "hamming_loss": 0.09315068493150686,
+      "subset_accuracy": 0.6735159817351598,
+      "val_macro_f1": 0.8195294378344873,
+      "f1": {
+        "giao_hang": 0.8088235294117647,
+        "chat_luong": 0.9349930843706777,
+        "gia_ca": 0.7074829931972789,
+        "dong_goi": 0.8304093567251462,
+        "cskh": 0.7755102040816326
+      }
+    },
+    "lgbm": {
+      "display": "LightGBM",
+      "macro_f1": 0.8036893017819746,
+      "micro_f1": 0.8671328671328671,
+      "macro_precision": 0.8264963390051951,
+      "macro_recall": 0.7867566602014492,
+      "hamming_loss": 0.0867579908675799,
+      "subset_accuracy": 0.6894977168949772,
+      "val_macro_f1": 0.812786498292686,
+      "f1": {
+        "giao_hang": 0.8127490039840638,
+        "chat_luong": 0.9445910290237467,
+        "gia_ca": 0.6825396825396826,
+        "dong_goi": 0.8322981366459627,
+        "cskh": 0.746268656716418
+      }
+    },
+    "phobert": {
+      "display": "PhoBERT (học sâu)",
+      "macro_f1": 0.8020852470614923,
+      "micro_f1": 0.8526727509778357,
+      "macro_precision": 0.7449924585307345,
+      "macro_recall": 0.8708776060569289,
+      "hamming_loss": 0.10319634703196347,
+      "subset_accuracy": 0.632420091324201,
+      "val_macro_f1": 0.8188741005033796,
+      "f1": {
+        "giao_hang": 0.7915194346289752,
+        "chat_luong": 0.9296875,
+        "gia_ca": 0.7272727272727273,
+        "dong_goi": 0.8202247191011236,
+        "cskh": 0.7417218543046358
+      }
+    }
+  }
+}
