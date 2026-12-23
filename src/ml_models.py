@@ -1,9 +1,3 @@
-"""Chương 6.3 – Ba mô hình học máy trên embedding PhoBERT đã fine-tune.
-
-Cả 3 dùng OneVsRestClassifier (mỗi nhãn một bộ phân loại nhị phân) và cân bằng lớp
-(class_weight="balanced"; với LightGBM tương đương scale_pos_weight cho từng nhãn).
-Tham số được chọn theo Macro-F1 trên tập val; tập test không tham gia chọn mô hình.
-"""
 from __future__ import annotations
 
 import time
