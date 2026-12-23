@@ -95,6 +95,6 @@ Văn bản mới được xử lý bằng đúng các hàm trong `src/preprocess
 
 ## Mô hình đã huấn luyện
 
-Thư mục `models/` (khoảng 550 MB) không đẩy lên GitHub vì vượt giới hạn 100 MB mỗi file. Tải tại: `<link Google Drive>` (gồm `phobert_finetuned/`, `ml/lr.joblib`, `ml/svm.joblib`, `ml/lgbm.joblib`, `model_card.json`). Giải nén vào `models/` là chạy được `predict` và ứng dụng mà không cần huấn luyện lại.
+Thư mục `models/` (khoảng 550 MB) không đẩy lên GitHub vì vượt giới hạn 100 MB mỗi file. Tải tại: `<https://drive.google.com/drive/u/0/folders/1j257-iNkdbvoWx-gp1Fv1hPxHc_EZ42v>` (gồm `phobert_finetuned/`, `ml/lr.joblib`, `ml/svm.joblib`, `ml/lgbm.joblib`, `model_card.json`). Giải nén vào `models/` là chạy được `predict` và ứng dụng mà không cần huấn luyện lại.
 
 
