@@ -45,8 +45,8 @@ class Config:
 
     # --- PhoBERT ---
     model_name: str = "vinai/phobert-base-v2"
-    max_len: int = 256
-    batch_size: int = 16
+    max_len: int = 128        # lần chạy trong báo cáo: 128 token (GPU 4GB), 2,43% review bị cắt
+    batch_size: int = 8       # vừa bộ nhớ GPU RTX 3050 4GB
     epochs: int = 5
     lr: float = 2e-5
     weight_decay: float = 0.01
