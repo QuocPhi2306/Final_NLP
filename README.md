@@ -32,12 +32,14 @@ Cả 4 mô hình nhận **cùng một vector 768 chiều** cho mỗi review. Kh�
 │   ├── pipeline.py          # ghép các bước theo chương của báo cáo
 │   └── predictor.py         # 8: bộ dự đoán cho ứng dụng
 ├── app/app.py               # 8: ứng dụng web Gradio
-├── notebooks/colab_run.ipynb# chạy toàn bộ trên Google Colab (GPU)
+├── notebooks/
+│   ├── colab_run.ipynb      # chạy toàn bộ trên Google Colab (GPU)
+│   └── EDA.ipynb            # Chương 4: phân tích khám phá dữ liệu (hình trong notebooks/EDA/)
 ├── data/
 │   ├── raw/du_lieu_gan_nhan.csv       # dữ liệu đã gán nhãn
 │   └── processed/                     # sinh ra bởi bước preprocess
 ├── data_collection/
-│   ├── crawler/             # Chương 3: code cào Lazada, Tiki, nhập Shopee từ HAR, lọc mẫu
+│   ├── crawler/             # Chương 3: lọc mẫu 800 review mỗi sàn, phân 10 nhóm sản phẩm
 │   └── labeling/            # cấu hình Label Studio + script gộp kết quả gán nhãn
 ├── models/                  # mô hình đã huấn luyện (không đẩy lên GitHub, xem bên dưới)
 └── results/
@@ -49,7 +51,8 @@ Cả 4 mô hình nhận **cùng một vector 768 chiều** cho mỗi review. Kh�
 
 | Mục báo cáo | Lệnh | File code | Kết quả sinh ra |
 | --- | --- | --- | --- |
-| 3.1–3.3 Thu thập, gán nhãn | xem `data_collection/` | `crawler/*.py`, `labeling/gom_ket_qua.py` | `data/raw/du_lieu_gan_nhan.csv` |
+| 3.1–3.3 Thu thập, gán nhãn | xem `data_collection/` | `crawler/select_800.py`, `crawler/product_category.py`, `labeling/gom_ket_qua.py` | `data/raw/du_lieu_gan_nhan.csv` |
+| 4 Phân tích khám phá (EDA) | mở `notebooks/EDA.ipynb` | `notebooks/EDA.ipynb` | `notebooks/EDA/*.png` |
 | 3.4 Chia dữ liệu, 5.1–5.3 Tiền xử lý | `python main.py preprocess` | `preprocess.py`, `data.py` | `3_4_*.csv`, `5_*.csv`, `5_do_dai_token.png` |
 | 6.1–6.2 Fine-tune PhoBERT | `python main.py train-phobert` | `phobert_model.py` | `models/phobert_finetuned/`, `6_lich_su_fine_tune.png` |
 | 6.1 Trích embedding chung | `python main.py embed` | `phobert_model.py` | `models/embeddings/*.npy` |
@@ -64,13 +67,13 @@ Cả 4 mô hình nhận **cùng một vector 768 chiều** cho mỗi review. Kh�
 Fine-tune PhoBERT cần GPU, nên chạy trên **Google Colab** (Runtime → Change runtime type → T4 GPU). Mở `notebooks/colab_run.ipynb` và chạy lần lượt các ô, hoặc gõ lệnh:
 
 ```bash
-git clone https://github.com/<tai-khoan>/<ten-repo>.git
-cd <ten-repo>
+git clone https://github.com/QuocPhi2306/Final_NLP.git
+cd Final_NLP
 pip install -r requirements.txt
 
-python main.py all        # preprocess -> train-phobert -> embed -> train-ml -> evaluate (khoảng 15–25 phút trên T4)
+python main.py all        # preprocess -> train-phobert -> embed -> train-ml -> evaluate (mặc định max_len 128, batch 8)
 python main.py extra      # tùy chọn: so sánh với PhoBERT chưa fine-tune
-python main.py multi-seed --seeds 42 43 44 45 46 --batch-size 8 --max-len 128   # tùy chọn: lặp lại 5 seed
+python main.py multi-seed --seeds 42 43 44 45 46   # tùy chọn: lặp lại 5 seed
 python main.py predict "Giao hàng nhanh nhưng hộp bị móp"
 python app/app.py --share # mở ứng dụng web
 ```
@@ -79,14 +82,16 @@ Tùy chọn khi chạy: `--epochs`, `--batch-size`, `--max-len`, `--model-name`.
 
 ## Kết quả
 
-Bảng đầy đủ ở `results/tables/7_4_ket_qua_test.csv`; nhóm điền sau khi chạy.
+Macro-F1 trên tập test qua 5 seed huấn luyện (42–46), cùng một cách chia dữ liệu (`results/tables/7_4_nhieu_seed_tom_tat.csv`). Lần chạy chính (seed 42) ở `results/tables/7_4_ket_qua_test.csv`.
 
-| Mô hình | Biểu diễn | Macro-F1 (test) | Micro-F1 (test) |
+| Mô hình | Macro-F1 (TB ± ĐLC) | Micro-F1 (TB) | Số seed đứng nhất |
 | --- | --- | --- | --- |
-| Logistic Regression | Embedding PhoBERT fine-tune | | |
-| SVM (LinearSVC) | Embedding PhoBERT fine-tune | | |
-| LightGBM | Embedding PhoBERT fine-tune | | |
-| PhoBERT (học sâu) | Embedding PhoBERT fine-tune | | |
+| Logistic Regression | 0,8140 ± 0,0028 | 0,8620 | 3/5 |
+| SVM (LinearSVC) | 0,8131 ± 0,0037 | 0,8588 | 1/5 |
+| LightGBM | 0,8085 ± 0,0092 | 0,8663 | 1/5 |
+| PhoBERT (học sâu) | 0,8074 ± 0,0062 | 0,8566 | 0/5 |
+
+Bốn mô hình chênh nhau dưới 1 điểm Macro-F1 nên được xem là tương đương. Fine-tune PhoBERT làm Macro-F1 của 3 mô hình học máy tăng trung bình 8,9 điểm so với PhoBERT gốc (`7_6_goc_vs_fine_tune.csv`).
 
 ## Ứng dụng
 
@@ -103,6 +108,13 @@ Văn bản mới được xử lý bằng đúng các hàm trong `src/preprocess
 
 ## Mô hình đã huấn luyện
 
-Thư mục `models/` (khoảng 600 MB) không đẩy lên GitHub vì vượt giới hạn 100 MB mỗi file. Sau khi chạy, nén `models/` lên Google Drive và dán link vào đây: `<link Google Drive>`. Giải nén vào `models/` là chạy được `predict` và ứng dụng mà không cần huấn luyện lại.
+Thư mục `models/` (khoảng 550 MB) không đẩy lên GitHub vì vượt giới hạn 100 MB mỗi file. Tải tại: `<link Google Drive>` (gồm `phobert_finetuned/`, `ml/lr.joblib`, `ml/svm.joblib`, `ml/lgbm.joblib`, `model_card.json`). Giải nén vào `models/` là chạy được `predict` và ứng dụng mà không cần huấn luyện lại.
 
 ## Phân công
+
+| Thành viên | Code chính |
+| --- | --- |
+| Nguyễn Quốc Phi | Tiền xử lý (`preprocess.py`), thực nghiệm và phân tích (`evaluate.py`), EDA, giao diện |
+| Huỳnh Minh Thư | Thực nghiệm (`evaluate.py`, nhiều seed), giao diện |
+| Nguyễn Minh Thư | Vector hóa PhoBERT (`phobert_model.py`), EDA, giao diện |
+| Trần Minh Triết | Tiền xử lý và chia dữ liệu (`data.py`), ba mô hình học máy (`ml_models.py`), giao diện |
