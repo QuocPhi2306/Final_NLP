@@ -1,8 +1,3 @@
-"""Chương 8 – Bộ dự đoán dùng cho ứng dụng.
-
-Nạp PhoBERT đã fine-tune và mô hình được chọn trong models/model_card.json,
-xử lý văn bản mới bằng ĐÚNG các hàm tiền xử lý lúc huấn luyện rồi dự đoán 5 chủ đề.
-"""
 from __future__ import annotations
 
 import joblib
