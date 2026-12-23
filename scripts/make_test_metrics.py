@@ -1,16 +1,4 @@
-"""Tạo app/assets/test_metrics.json: kết quả 4 mô hình trên tập TEST của nhóm, dùng cho trang "So sánh mô hình".
 
-Chạy trong repo nghiên cứu của nhóm (thư mục có src/, models/, data/processed/):
-    python scripts/make_test_metrics.py
-    python scripts/make_test_metrics.py --root D:/nlp-project --out app/assets/test_metrics.json
-
-Không tính lại mô hình. Script đọc đúng những gì bước `evaluate` của nhóm đọc:
-    - data/processed/reviews_processed.csv (cột split = test/val và 5 cột nhãn)
-    - models/embeddings/probs_{lr,svm,lgbm,phobert}_{test,val}.npy (xác suất đã lưu lúc huấn luyện)
-    - models/model_card.json (ngưỡng, mô hình tốt nhất theo val)
-rồi tính chỉ số bằng chính hàm `compute_metrics` và `decide` của src/evaluate.py (ngưỡng 0,5 và quy tắc 6.4),
-nên số liệu trùng bảng 7.4 và 7.5 của báo cáo. Chạy lại script sau mỗi lần huấn luyện lại.
-"""
 import argparse
 import datetime as dt
 import hashlib
