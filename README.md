@@ -80,19 +80,6 @@ python app/app.py --share # mở ứng dụng web
 
 Tùy chọn khi chạy: `--epochs`, `--batch-size`, `--max-len`, `--model-name`. Các siêu tham số khác nằm trong `src/config.py`.
 
-## Kết quả
-
-Macro-F1 trên tập test qua 5 seed huấn luyện (42–46), cùng một cách chia dữ liệu (`results/tables/7_4_nhieu_seed_tom_tat.csv`). Lần chạy chính (seed 42) ở `results/tables/7_4_ket_qua_test.csv`.
-
-| Mô hình | Macro-F1 (TB ± ĐLC) | Micro-F1 (TB) | Số seed đứng nhất |
-| --- | --- | --- | --- |
-| Logistic Regression | 0,8140 ± 0,0028 | 0,8620 | 3/5 |
-| SVM (LinearSVC) | 0,8131 ± 0,0037 | 0,8588 | 1/5 |
-| LightGBM | 0,8085 ± 0,0092 | 0,8663 | 1/5 |
-| PhoBERT (học sâu) | 0,8074 ± 0,0062 | 0,8566 | 0/5 |
-
-Bốn mô hình chênh nhau dưới 1 điểm Macro-F1 nên được xem là tương đương. Fine-tune PhoBERT làm Macro-F1 của 3 mô hình học máy tăng trung bình 8,9 điểm so với PhoBERT gốc (`7_6_goc_vs_fine_tune.csv`).
-
 ## Ứng dụng
 
 `app/app.py` (Gradio) dùng mô hình có Macro-F1 trên tập val cao nhất (ghi trong `models/model_card.json`):
