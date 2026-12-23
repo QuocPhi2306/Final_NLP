@@ -21,30 +21,30 @@ Cả 4 mô hình nhận **cùng một vector 768 chiều** cho mỗi review. Kh�
 ## Cấu trúc thư mục
 
 ```
-├── main.py                  
-├── src/
-│   ├── config.py            
-│   ├── preprocess.py        
-│   ├── data.py              
-│   ├── phobert_model.py     
-│   ├── ml_models.py         
-│   ├── evaluate.py         
-│   ├── pipeline.py         
-│   └── predictor.py        
-├── app/app.py               
+├── main.py                  # điểm chạy pipeline: python main.py <bước>
+├── requirements.txt         # thư viện cho cả pipeline và giao diện
+├── src/                     # pipeline nghiên cứu
+│   ├── config.py            # đường dẫn, nhãn, siêu tham số (max_len 128, batch 8)
+│   ├── preprocess.py        # Chương 5: làm sạch, teencode, emoji, tách từ
+│   ├── data.py              # đọc dữ liệu, chia train/val/test
+│   ├── phobert_model.py     # Chương 6: fine-tune PhoBERT, trích embedding chung
+│   ├── ml_models.py         # Chương 6: LR, SVM, LightGBM, chọn tham số trên val
+│   ├── evaluate.py          # 6.4 và Chương 7: quy tắc dự đoán, chỉ số, biểu đồ
+│   ├── pipeline.py          # ghép các bước theo chương của báo cáo
+│   ├── predictor.py         # bộ dự đoán dùng cho ứng dụng
+│   └── predictor_mock.py    # mô hình tạm, chỉ để thử giao diện
+├── app/                     # Chương 8: giao diện web (Gradio)
+├── tests/, scripts/, fixtures/   # kiểm thử giao diện, dữ liệu mẫu
+├── docs/                    # hướng dẫn chi tiết giao diện, báo cáo kiểm thử
 ├── notebooks/
-│   ├── colab_run.ipynb     
-│   └── EDA.ipynb            
+│   ├── colab_run.ipynb      # chạy toàn bộ pipeline trên Google Colab
+│   └── EDA.ipynb            # Chương 4: phân tích khám phá (hình trong notebooks/EDA/)
 ├── data/
-│   ├── raw/du_lieu_gan_nhan.csv       
-│   └── processed/                    
-├── data_collection/
-│   ├── crawler/             
-│   └── labeling/            
-├── models/                  
-└── results/
-    ├── tables/             
-    └── figures/            
+│   ├── raw/du_lieu_gan_nhan.csv   # 2.937 review đã gán nhãn
+│   └── processed/                 # sinh ra bởi bước preprocess
+├── data_collection/         # Chương 3: lọc mẫu, phân nhóm sản phẩm, gộp nhãn Label Studio
+├── models/                  # mô hình đã huấn luyện (tải từ Google Drive, xem bên dưới)
+└── results/                 # bảng (.csv) và hình (.png) dùng trong báo cáo
 ```
 
 ## Báo cáo ↔ code ↔ kết quả
@@ -82,12 +82,16 @@ Tùy chọn khi chạy: `--epochs`, `--batch-size`, `--max-len`, `--model-name`.
 
 ## Ứng dụng
 
-`app/app.py` (Gradio) dùng mô hình có Macro-F1 trên tập val cao nhất (ghi trong `models/model_card.json`):
+Giao diện web gồm 4 trang: **Tổng quan** (tỉ lệ chủ đề, bảng nhiệt theo sàn và nhóm sản phẩm, bộ phận cần xử lý), **Danh sách review** (lọc theo chủ đề, bộ phận, sàn; tải danh sách đang lọc), **Nhập dữ liệu** (CSV, XLSX, JSON, JSONL, tự nhận cột) và **Phân tích một review**. Ô Mô hình cho chọn 1 trong 4 mô hình; mặc định là mô hình có Macro-F1 trên val cao nhất (SVM, ghi trong `models/model_card.json`).
 
-- **Một review:** nhập văn bản → xác suất 5 chủ đề.
-- **File CSV:** tải file có cột `text` (tùy chọn `category`, `source`) → bảng dự đoán, tỉ lệ review nhắc tới từng chủ đề theo nhóm sản phẩm hoặc sàn, file kết quả để tải về.
+```bash
+python app/app.py           # chạy với 4 mô hình thật (cần thư mục models/)
+python app/app.py --share   # tạo link công khai để demo online
+python app/app.py --mock    # chỉ để xem giao diện khi chưa có models/, KHÔNG dùng kết quả để báo cáo
+python -m unittest discover -s tests   # kiểm thử giao diện
+```
 
-Văn bản mới được xử lý bằng đúng các hàm trong `src/preprocess.py` như lúc huấn luyện.
+Văn bản mới được xử lý bằng đúng các hàm trong `src/preprocess.py` như lúc huấn luyện. Chi tiết ở `docs/README_UI.md`.
 
 ## Dữ liệu
 
@@ -95,6 +99,13 @@ Văn bản mới được xử lý bằng đúng các hàm trong `src/preprocess
 
 ## Mô hình đã huấn luyện
 
-Thư mục `models/` (khoảng 550 MB) không đẩy lên GitHub vì vượt giới hạn 100 MB mỗi file. Tải tại: `<https://drive.google.com/drive/u/0/folders/1j257-iNkdbvoWx-gp1Fv1hPxHc_EZ42v>` (gồm `phobert_finetuned/`, `ml/lr.joblib`, `ml/svm.joblib`, `ml/lgbm.joblib`, `model_card.json`). Giải nén vào `models/` là chạy được `predict` và ứng dụng mà không cần huấn luyện lại.
+Thư mục `models/` (khoảng 550 MB) không đẩy lên GitHub vì vượt giới hạn 100 MB mỗi file. Tải tại **[Google Drive](https://drive.google.com/drive/folders/1j257-iNkdbvoWx-gp1Fv1hPxHc_EZ42v)**, rồi đặt các file vào thư mục `models/` để được cấu trúc:
 
+```
+models/
+├── model_card.json
+├── phobert_finetuned/   # PhoBERT đã fine-tune + head.pt (lớp 768 → 5)
+└── ml/                  # lr.joblib, svm.joblib, lgbm.joblib
+```
 
+Sau đó chạy được `python main.py predict ...` và ứng dụng mà không cần huấn luyện lại. Đây là các mô hình của lần chạy chính (seed 42).
