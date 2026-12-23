@@ -110,11 +110,4 @@ Văn bản mới được xử lý bằng đúng các hàm trong `src/preprocess
 
 Thư mục `models/` (khoảng 550 MB) không đẩy lên GitHub vì vượt giới hạn 100 MB mỗi file. Tải tại: `<link Google Drive>` (gồm `phobert_finetuned/`, `ml/lr.joblib`, `ml/svm.joblib`, `ml/lgbm.joblib`, `model_card.json`). Giải nén vào `models/` là chạy được `predict` và ứng dụng mà không cần huấn luyện lại.
 
-## Phân công
 
-| Thành viên | Code chính |
-| --- | --- |
-| Nguyễn Quốc Phi | Tiền xử lý (`preprocess.py`), thực nghiệm và phân tích (`evaluate.py`), EDA, giao diện |
-| Huỳnh Minh Thư | Thực nghiệm (`evaluate.py`, nhiều seed), giao diện |
-| Nguyễn Minh Thư | Vector hóa PhoBERT (`phobert_model.py`), EDA, giao diện |
-| Trần Minh Triết | Tiền xử lý và chia dữ liệu (`data.py`), ba mô hình học máy (`ml_models.py`), giao diện |
