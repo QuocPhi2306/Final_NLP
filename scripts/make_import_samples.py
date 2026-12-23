@@ -1,8 +1,3 @@
-"""Tạo các file mẫu nhiều định dạng/tên cột từ fixtures/demo_reviews.csv để thử bước Chuẩn hóa dữ liệu.
-
-Chạy: python scripts/make_import_samples.py  (ghi vào fixtures/import_samples/)
-Nội dung review lấy từ file demo; chỉ đổi định dạng file, tên cột và cách ghi số sao.
-"""
 import json
 from pathlib import Path
 
