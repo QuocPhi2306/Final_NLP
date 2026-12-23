@@ -1,8 +1,4 @@
-"""Cấu hình chung cho toàn bộ pipeline (đường dẫn, nhãn, siêu tham số).
 
-Mọi bước (tiền xử lý, fine-tune, học máy, đánh giá, ứng dụng) đọc cùng một Config
-để đảm bảo các mô hình được so sánh trong cùng điều kiện.
-"""
 from __future__ import annotations
 
 from dataclasses import dataclass
