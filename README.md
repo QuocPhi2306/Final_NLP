@@ -21,7 +21,7 @@ Cả 4 mô hình nhận **cùng một vector 768 chiều** cho mỗi review. Kh�
 ## Cấu trúc thư mục
 
 ```
-├── main.py                  # điểm chạy pipeline: python main.py <bước>
+├── main.py                  
 ├── requirements.txt         # thư viện cho cả pipeline và giao diện
 ├── src/                     # pipeline nghiên cứu
 │   ├── config.py            # đường dẫn, nhãn, siêu tham số (max_len 128, batch 8)
